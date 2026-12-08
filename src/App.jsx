@@ -1,6 +1,7 @@
 import "./App.css";
 //タスク画面を表示する
 import TaskPage from "./pages/TaskPage";
+import MapPage from "./pages/MapPage";
 import { useState } from "react";
 
 
@@ -14,7 +15,7 @@ function App() {
       <main className="content">
         {/*currentPageがtasksだったらタスク画面を表示する*/}
         {currentPage === "tasks" && <TaskPage />}
-        {currentPage === "map" && <h1>マップ画面</h1>}
+        {currentPage === "map" && <MapPage/>}
       </main>
     </div>
     

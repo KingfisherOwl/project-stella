@@ -18,6 +18,7 @@ body {
 }
 button{
   box-shadow:2px 2px 2px 2px #89c3eb;
+  transition: 0.3s;
 }
 button:hover{
   filter:brightness(1.1);

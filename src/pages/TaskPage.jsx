@@ -25,6 +25,11 @@ function TaskPage() {
   const [draggingId, setDraggingId] = useState(null);
   //挿入位置
   const [dropIndex, setDropIndex] = useState(null);
+  //レポートが送信されたか
+  const [isReportSent, setIsReportSent] = useState(
+    localStorage.getItem("lastReportDate")===getToday()
+    ? true : false
+  );
 
   //タスクの配列を保存
   useEffect(() => {
@@ -46,8 +51,10 @@ function TaskPage() {
             completed: false
           }))
         );
+        //未報告状態にする
+        setIsReportSent(false);
         //今日の日付を保存する
-        localStorage.setItem("stellaLastDate", getToday());
+        localStorage.setItem("stellaLastDate", today);
       }
     }
 
@@ -149,14 +156,39 @@ function TaskPage() {
     setDropIndex(null);
   }
 
-
-
+  //進捗率を計算
+  const completedCount = tasks.filter(
+    task => task.completed
+  ).length;
+  //小数点以下切り捨ての％表示
+  const progressPercent = 
+    tasks.length === 0 ? 
+    0 : Math.floor(completedCount / tasks.length * 100);
+  //完了報告
+  function sendReport(){
+    if(progressPercent !== 100){
+      return;
+    }
+    if(isReportSent){
+      return;
+    }
+    setIsReportSent(true);
+    //報告した日を記録
+    localStorage.setItem("lastReportDate",getToday());
+  }
 
   return (
     <div className="task-page">
       <div className="task-header">
         <h1>今日のタスク</h1>
-        <button onClick={() => setIsAddModalOpen(true)}>＋追加</button>
+        <div className="progress-track">
+          <div className="progress-fill" style={{width:`${progressPercent}%`}}></div>
+        </div> 
+        <button 
+          className="report-button" 
+          disabled={progressPercent !== 100 || isReportSent}
+          onClick={sendReport}>{isReportSent ? "報告済み" : "完了報告"}</button>
+        <button className="add-button" onClick={() => setIsAddModalOpen(true)}>＋追加</button>
       </div>
       {/*入力欄(追加ボタン押したときだけ表示)*/}
       {isAddModalOpen && (

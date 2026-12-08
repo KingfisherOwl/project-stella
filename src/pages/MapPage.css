@@ -1,0 +1,75 @@
+/*ページ全体*/
+.map-page{
+  background-color:#08091c;
+  width:100%;
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+/*星雲*/
+.galaxy-background{
+  width:100%;
+  height:100%;
+  background:
+  radial-gradient(
+    ellipse 50% 50% at 30% 60%,
+    var(--nebula-color-1),
+    transparent
+  ),
+  radial-gradient(
+    ellipse 50% 50% at 70% 30%,
+    var(--nebula-color-2),
+    transparent
+  ),
+  #08091c;
+}
+/*星共通*/
+.star{
+  position:absolute;
+  background-color:white;
+  border-radius:50%;
+}
+/*マス*/
+.map-spaces {
+    position: absolute;
+    inset: 0;
+}
+/*マスの共通デザイン*/
+.map-space{
+  position: absolute;
+  width:40px;
+  height:40px;
+  border-radius:50px;
+  background-color:#182745;
+  border:2px solid white;
+  transform:translate(-50%,-50%);
+}
+/*マスのそれぞれのデザイン*/
+.map-space.start{
+  background-color:#ff84c1;
+  box-shadow :0 0 15px #ff84c1;
+}
+.map-space.coin{
+  background-color:#ffff7f;
+  box-shadow :0 0 15px #ffff7f;
+}
+.map-space.goal{
+  background-color:	#7fffbf;
+  box-shadow :0 0 15px #7fffbf;
+}
+.map-space.item{
+  background-color:#7fffff;
+  box-shadow :0 0 15px #7fffff;
+}
+.map-space.battle{
+  background-color:#8989ff;
+  box-shadow :0 0 15px #8989ff;
+}
+
+
+.stage-test-button{
+   position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 1;
+}
